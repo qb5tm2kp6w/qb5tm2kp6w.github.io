@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/png" href="./icons/favicon-64.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Global HR Portal</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-title" content="GHR Portal" />
+<meta name="mobile-web-app-capable" content="yes" />
+<script>
+      (function(){try{var t=localStorage.getItem('hrui-theme');
+        if(t!=='dark'&&t!=='light') t=(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';
+        document.documentElement.setAttribute('data-theme',t);var s=localStorage.getItem('hrui-style');document.documentElement.setAttribute('data-style',s==='formal'?'formal':'soft');}catch(e){}})();
+    </script>
+<script>
+      window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__pwaPrompt=e;window.dispatchEvent(new Event('pwa-prompt'));});
+    </script>
+    <script type="module" crossorigin src="./assets/shell-BPYCRaI3.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/shell-BoDIWN3g.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  <script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js')</script>
+<style id="ac-gate">body>*:not(noscript){display:none!important}</style>
+<noscript><p style="margin:0;padding:48px 24px;text-align:center;font:700 16px/1.7 'Malgun Gothic',sans-serif;color:#1b2a38;background:#fff">이 화면은 JavaScript를 켜야 볼 수 있습니다.<br><span lang="en">Please enable JavaScript to view this page.</span></p></noscript>
+<script>
+window.AntiCaptureConfig={ user:'접속자', printMessage:'인쇄할 수 없는 화면입니다. / This page cannot be printed.' };
+</script>
+<script>
+(function () {
+  if (window.AntiCapture) return;
+  var cfg = {
+    user: '접속자',
+    blur: true,
+    watermark: true,
+    blockPrint: true,
+    blockSource: true,
+    blurAmount: 14,
+    opacity: 0.2,
+    message: '화면 보호 중입니다. 화면을 누르면 다시 보입니다.',
+    printMessage: '인쇄할 수 없는 화면입니다.'
+  };
+  var given = window.AntiCaptureConfig || {};
+  for (var k in given) cfg[k] = given[k];
+  var root = document.documentElement, mark = null;
+  var user = cfg.user;
+  function css() {
+    var s = '';
+    if (cfg.blur) s +=
+      '.ac-shield{position:fixed;inset:0;z-index:2147483646;display:none;align-items:center;justify-content:center;background:rgba(127,140,160,.12)}' +
+      '.ac-shield span{background:#fff;color:#1b2a38;border:1px solid #e3e8ee;border-radius:6px;padding:14px 22px;font:700 14px/1.5 "Malgun Gothic",sans-serif}' +
+      'html.ac-away .ac-shield{display:flex}' +
+      'html.ac-away body>*:not(.ac-shield):not(.ac-mark):not(script){filter:blur(' + cfg.blurAmount + 'px)!important}';
+    if (cfg.watermark) s +=
+      'body{position:relative}' +
+      '.ac-mark{position:absolute;inset:0;z-index:2147483645;pointer-events:none;background-repeat:repeat}';
+    if (cfg.blockPrint) s +=
+      '@media print{html body>*{display:none!important}' +
+      'html body::before{content:"' + String(cfg.printMessage).replace(/["\\<]/g, '') + '";display:block;padding:40px;font:16px "Malgun Gothic",sans-serif;color:#000}}';
+    var el = document.createElement('style');
+    el.textContent = s;
+    document.head.appendChild(el);
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function draw() {
+    if (!mark) return;
+    var d = new Date();
+    var time = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    var who = typeof user === 'function' ? user() : user;
+    var text = (who + ' · ' + time).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    var w = Math.max(360, text.length * 11);
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="200"><text x="' + (w / 2) + '" y="100" text-anchor="middle" transform="rotate(-22 ' + (w / 2) + ' 100)" font-family="Malgun Gothic,sans-serif" font-size="14" fill="#7C8798" fill-opacity="' + cfg.opacity + '">' + text + '</text></svg>';
+    mark.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")';
+  }
+  function away(on) { if (cfg.blur) root.classList.toggle('ac-away', on); }
+  function start() {
+    if (cfg.off) { var g0 = document.getElementById('ac-gate'); if (g0) g0.remove(); return; }
+    css();
+    if (cfg.watermark) {
+      mark = document.createElement('div');
+      mark.className = 'ac-mark';
+      mark.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(mark);
+      draw();
+      setInterval(draw, 30000);
+    }
+    if (cfg.blur) {
+      var shield = document.createElement('div');
+      shield.className = 'ac-shield';
+      shield.innerHTML = '<span></span>';
+      shield.firstChild.textContent = cfg.message;
+      shield.addEventListener('click', function () { away(false); });
+      document.body.appendChild(shield);
+      window.addEventListener('blur', function () { away(true); });
+      window.addEventListener('focus', function () { away(false); });
+      document.addEventListener('visibilitychange', function () { away(document.hidden || !document.hasFocus()); });
+      document.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'Meta' || k === 'OS' || k === 'PrintScreen') away(true);
+        if ((e.ctrlKey || e.metaKey) && e.shiftKey && String(k).toLowerCase() === 's') { e.preventDefault(); away(true); }
+      }, true);
+      document.addEventListener('keyup', function (e) { if (e.key === 'PrintScreen') away(true); }, true);
+    }
+    if (cfg.blockPrint) {
+      document.addEventListener('keydown', function (e) {
+        if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === 'p') { e.preventDefault(); e.stopPropagation(); }
+      }, true);
+    }
+    if (cfg.blockSource) {
+      document.addEventListener('keydown', function (e) {
+        var k = String(e.key).toLowerCase(), mod = e.ctrlKey || e.metaKey;
+        if (k === 'f12' || (mod && (k === 'u' || k === 's') && !e.shiftKey) || (mod && (e.shiftKey || e.altKey) && (k === 'i' || k === 'j' || k === 'c' || k === 'u'))) {
+          e.preventDefault(); e.stopPropagation();
+        }
+      }, true);
+      document.addEventListener('contextmenu', function (e) {
+        var t = e.target;
+        if (!(t && t.closest && t.closest('input,textarea,[contenteditable="true"]'))) e.preventDefault();
+      }, true);
+    }
+    var gate = document.getElementById('ac-gate');
+    if (gate) gate.remove();
+  }
+  window.AntiCapture = {
+    setUser: function (u) { user = u; draw(); },
+    getUser: function () { return typeof user === 'function' ? user() : user; }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
+  </body>
+</html>
